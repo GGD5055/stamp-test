@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>光のスタンプラリー ご提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+<style>
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:56px;padding-block:calc(20px + env(safe-area-inset-top,0px)) 64px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+@media (max-width:720px){.hero{grid-template-columns:1fr}}
+.hero .to{font-family:var(--f-disp);font-weight:700;color:var(--mute);font-size:14px}
+.hero h1{font-size:clamp(30px,6.4vw,48px);margin:10px 0 14px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin:0;font-size:15px;max-width:34em}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.phone{justify-self:center;width:min(260px,70vw);aspect-ratio:9/19;border-radius:36px;border:8px solid #050817;background:var(--night);overflow:hidden;position:relative;box-shadow:0 20px 60px #000a,0 0 0 1px var(--line)}
+.phone iframe{position:absolute;left:0;top:0;width:375px;height:792px;border:0;transform-origin:0 0}
+.sec h2{font-size:clamp(22px,4.4vw,30px);margin-bottom:14px}
+.sec .lead{margin:0 0 18px;color:var(--mute);max-width:40em}
+.eyebrow{font-family:var(--f-disp);color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:12px;margin-bottom:6px;display:block}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:720px){.cards{grid-template-columns:1fr}}
+.cards .box h3{font-size:17px;margin-bottom:6px}
+.cards .box p{margin:0;font-size:14px;color:var(--mute)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:f;margin:0;padding:0;list-style:none}
+@media (max-width:720px){.flow{grid-template-columns:1fr 1fr}}
+.flow li{counter-increment:f;background:var(--night-2);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.flow li::before{content:counter(f);font-family:var(--f-disp);font-weight:900;color:var(--gold);font-size:26px;line-height:1}
+.flow b{font-family:var(--f-disp);font-size:15px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{color:var(--gold);font-family:var(--f-disp);font-size:13px}
+td:first-child{color:var(--mute);white-space:nowrap}
+.mark{color:var(--ok);font-weight:700}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.opt{grid-template-columns:1fr}}
+.opt .box{display:flex;flex-direction:column;gap:6px}
+.opt h3{font-size:16px}
+.opt p{margin:0;font-size:14px;color:var(--mute)}
+.tag{align-self:flex-start;font-size:11px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 10px}
+.sched{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none;border-left:2px solid var(--line)}
+.sched li{position:relative;padding:0 0 18px 20px;font-size:14px}
+.sched li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.sched b{font-family:var(--f-disp);color:var(--gold);display:block}
+.end{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.end p{margin:0;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <div>
+      <div class="to">安城産業文化公園デンパーク 様｜ウィンターフェスティバル 来年度ご提案</div>
+      <h1>光をめぐって、<br><em>集めて、撮る。</em></h1>
+      <p>今年の「照明屋がえらんだ 撮れるスポット」を、スマホのスタンプラリーにします。来園者は園内の奥まで歩き、写真を撮り、花火ショーの前に水のステージへ。主催者には、どこに何時に人がいたかのデータが残ります。</p>
+      <div class="cta"><a class="btn" href="index.html">来園者の画面を試す</a><a class="btn ghost" href="admin.html">主催者画面を見る</a></div>
+    </div>
+    <div class="phone" aria-hidden="true"><iframe id="ph" src="index.html" title="来園者画面のプレビュー" tabindex="-1" loading="lazy"></iframe></div>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">WHY</span>
+    <h2>ねらいは3つ</h2>
+    <div class="cards">
+      <div class="box"><h3>園内の奥まで歩いてもらう</h3><p>7つのスポットを正面ゲートから水のステージまで配置。ディノランドや藤棚など、奥のエリアにも自然に足が向きます。</p></div>
+      <div class="box"><h3>花火ショーまでの時間を楽しく</h3><p>ゴールを水のステージに。「花火の前にぐるっと一周」がそのまま遊びになり、開演前の時間に滞在してもらえます。</p></div>
+      <div class="box"><h3>来年の企画に使えるデータ</h3><p>スポット別・時間帯別の人数、どこで回るのをやめたか。照明の配置やスタッフの配置を、数字で見直せます。</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">HOW</span>
+    <h2>来園者の流れ</h2>
+    <p class="lead">アプリのインストールも会員登録も不要です。チラシや入口看板のQRコードから、スマホのブラウザで始められます。</p>
+    <ol class="flow">
+      <li><b>はじめる</b>入口のQRコードを読む</li>
+      <li><b>めぐる</b>マップで次のスポットへ。撮影のコツも表示</li>
+      <li><b>押す</b>スポット看板のQRを読むとスタンプ</li>
+      <li><b>受け取る</b>7つで引換券。スタッフ確認で受取済に</li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">CHECK-IN</span>
+    <h2>スタンプの押し方</h2>
+    <p class="lead">夜の園内は木や建物で位置情報がずれやすいため、<b style="color:var(--ink)">QR看板を主役、GPSを補助</b>にする設計をおすすめします。</p>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>QR看板（おすすめ）</th><th>GPS</th></tr></thead>
+      <tbody>
+        <tr><td>確実さ</td><td><span class="mark">◎</span> 読めば必ず押せる</td><td>△ 木の下・建物の近くで10〜30mずれることがある</td></tr>
+        <tr><td>不正の防ぎやすさ</td><td><span class="mark">○</span> 看板ごとに専用コード</td><td>○ その場にいないと押せない</td></tr>
+        <tr><td>現地の準備</td><td>看板の設置（イルミ設営と同時にGGDが施工）</td><td>各スポットの座標を現地で測る</td></tr>
+        <tr><td>来園者の操作</td><td>カメラで読むだけ</td><td>位置情報の許可が必要</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">ONLY GGD</span>
+    <h2>照明屋がつくるから、できること</h2>
+    <p class="lead">イルミの照明・音響・制御を担当しているGGDなら、スタンプラリーと会場の演出をつなげられます。</p>
+    <div class="opt">
+      <div class="box"><span class="tag">オプション</span><h3>コンプリートで光が変わる</h3><p>ゴール地点に「コンプリートした人だけが押せるボタン」を置き、押すとその場の照明と音の特別演出が始まる仕掛け。</p></div>
+      <div class="box"><span class="tag">オプション</span><h3>スポットごとの撮影ワンポイント</h3><p>照明を組んだ本人が「ここから撮るときれい」を書きます。SNSに上がる写真の質が上がり、次の来園につながります。</p></div>
+      <div class="box"><span class="tag">オプション</span><h3>ナイトディノと連動</h3><p>ディノランドのスタンプを押すと、スマホから恐竜の鳴き声。センサー演出と合わせて、怖さをひと押し。</p></div>
+      <div class="box"><span class="tag">オプション</span><h3>サマーフェスティバルにも</h3><p>仕組みは同じまま、スポットと絵柄を差し替えて夏のイベントでも使えます。</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">SCHEDULE</span>
+    <h2>進め方（例）</h2>
+    <ul class="sched">
+      <li><b>夏ごろ</b>スポットの選定・景品と引換場所のご相談・画面デザイン</li>
+      <li><b>秋</b>テスト版で園内の試し歩き（職員の皆さまに体験いただく）</li>
+      <li><b>イルミ設営と同時</b>QR看板の設置・最終調整</li>
+      <li><b>会期中</b>主催者画面で毎日の数字を確認。月ごとにまとめてご報告</li>
+      <li><b>会期後</b>結果のまとめと、次回への改善のご提案</li>
+    </ul>
+  </section>
+
+  <section class="sec end">
+    <h2>まずは画面をさわってみてください</h2>
+    <div class="cta" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn" href="index.html">来園者の画面</a><a class="btn ghost" href="admin.html">主催者画面（サンプルデータ）</a></div>
+    <p>この資料と画面は試作です。内容・費用は別途ご相談のうえお見積りいたします。<br>グローグローデザイン（GGD）｜<a href="https://grow-glow.net/">grow-glow.net</a></p>
+  </section>
+</div>
+<script>
+// スマホ枠に実画面を縮小表示
+const fit=()=>{const f=document.getElementById("ph");if(!f)return;const w=f.parentElement.clientWidth;f.style.transform=`scale(${w/375})`;f.style.height=(f.parentElement.clientHeight*375/w)+"px";};
+addEventListener("resize",fit);fit();
+</script>
+</body>
+</html>
