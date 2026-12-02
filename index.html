@@ -8,7 +8,7 @@
 <title>撮れるスポット スタンプラリー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <style>
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px;padding-top:calc(12px + env(safe-area-inset-top,0px))}
@@ -114,6 +114,11 @@ nav.tabs a .dot{width:6px;height:6px;border-radius:50%;background:var(--stamp);p
 .overlay .rest{font-family:var(--f-disp);font-weight:900;color:var(--gold);font-size:20px}
 canvas#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:41}
 footer{color:var(--mute);font-size:11px;text-align:center}
+.guide{display:flex;gap:12px;align-items:flex-end}
+.guide img{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #f7a8c4;background:#fff}
+.bubble{position:relative;background:#fff;color:#2a2340;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:14px;line-height:1.6;font-weight:500;min-width:0}
+.bubble b{display:block;font-family:var(--f-disp);font-size:11px;color:#d9478a;letter-spacing:.06em}
+.ovav{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #f7a8c4;background:#fff}
 </style>
 </head>
 <body>
@@ -133,10 +138,11 @@ footer{color:var(--mute);font-size:11px;text-align:center}
   <!-- スタンプ -->
   <section id="v-stamps" class="view">
     <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="guide"><img src="kunkun.jpg" alt="デンパークンクン" width="72" height="72"><div class="bubble"><b>デンパークンクン</b><span id="gMsg"></span></div></div>
       <div class="box card" id="card" role="list" aria-label="スタンプ台紙"></div>
       <div class="box spot" aria-live="polite">
         <div class="head"><div class="num" id="pNo">1</div><div><h2 id="pName"></h2><p class="desc" id="pDesc"></p></div></div>
-        <div class="tip"><b>照明屋の撮影ワンポイント</b><span id="pTip"></span></div>
+        <div class="tip"><b>デンパークンクンの撮影ワンポイント</b><span id="pTip"></span></div>
         <div class="methods" role="group" aria-label="スタンプの押し方">
           <button type="button" id="m-gps" aria-pressed="true">📍 GPS</button>
           <button type="button" id="m-qr" aria-pressed="false">▦ QRコード</button>
@@ -210,7 +216,7 @@ footer{color:var(--mute);font-size:11px;text-align:center}
 </div></nav>
 
 <div class="overlay" id="ov" hidden role="dialog" aria-modal="true" aria-label="スタンプを押しました">
-  <div class="bigstamp" id="ovStamp"></div>
+  <img class="ovav" src="kunkun.jpg" alt="" width="84" height="84"><div class="bigstamp" id="ovStamp"></div>
   <p id="ovMsg"></p>
   <p class="rest" id="ovRest"></p>
   <button type="button" class="btn" id="ovClose" style="min-width:200px">OK</button>
@@ -285,6 +291,9 @@ function render(){
   const last=Math.max(0,...Object.values(S.stamps));
   $("since").textContent=n&&n<7?`前のスポットから ${Math.floor((Date.now()-last)/60000)} 分経過`:(n===7?"コンプリート！「景品」タブへどうぞ":"");
 
+  const nx0=nextSpot();
+  $("gMsg").textContent=n===0?"はじめまして！7つの光のスポットをめぐって、スタンプを集めてね。正面ゲートからスタートだよ！"
+    :n<7?`いいね！あと ${7-n} か所。次は ${nx0.id}番「${nx0.name}」だよ。`:"コンプリートおめでとう！「景品」タブの引換券を、スタッフさんに見せてね。";
   const sp=SPOTS.find(x=>x.id===S.sel);
   $("pNo").textContent=sp.id;$("pName").textContent=sp.name;$("pDesc").textContent=sp.desc;$("pTip").textContent=sp.tip;
   ["gps","qr","demo"].forEach(m=>$("m-"+m).setAttribute("aria-pressed",S.method===m));
@@ -316,7 +325,7 @@ function renderPrize(){
     return;
   }
   if(!S.ticket){S.ticket=String(Math.floor(Math.random()*9000)+1000);save();}
-  box.innerHTML=`<h2>COMPLETE!</h2><p style="margin:0">この画面をインフォメーションのスタッフに見せてください。</p>
+  box.innerHTML=`<img class="ovav" src="kunkun.jpg" alt="デンパークンクン" width="84" height="84"><h2>COMPLETE!</h2><p style="margin:0">この画面をインフォメーションのスタッフに見せてください。</p>
     <div class="ticket"><span class="mute" style="font-size:12px">景品引換番号</span><span class="no tnum">No.${S.ticket}</span>
     <span class="clock tnum" id="clock"></span><span class="mute" style="font-size:12px">時計が動いている画面のみ有効です</span></div><div id="recv" style="width:100%;display:flex;justify-content:center"></div>`;
   const tick=()=>{const d=new Date(),c=$("clock");if(c)c.textContent=`${d.getMonth()+1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;};

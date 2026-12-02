@@ -7,7 +7,7 @@
 <title>光のスタンプラリー ご提案</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <style>
 .wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:56px;padding-block:calc(20px + env(safe-area-inset-top,0px)) 64px}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
@@ -47,6 +47,17 @@ td:first-child{color:var(--mute);white-space:nowrap}
 .sched li{position:relative;padding:0 0 18px 20px;font-size:14px}
 .sched li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
 .sched b{font-family:var(--f-disp);color:var(--gold);display:block}
+.guide2{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start}
+@media (max-width:720px){.guide2{grid-template-columns:1fr}}
+.guide2 .ph{border-radius:18px;overflow:hidden;border:3px solid #f7a8c4;max-width:260px}
+.guide2 .ph img{display:block;width:100%;height:auto}
+.video{aspect-ratio:16/9;max-width:100%;border-radius:14px;border:1px dashed var(--gold);background:var(--night-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px}
+.video .play{width:54px;height:54px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+.video .play::after{content:"";border-left:18px solid var(--night);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0;padding:0;list-style:none}
+@media (max-width:720px){.cuts{grid-template-columns:1fr 1fr}}
+.cuts li{background:var(--night-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--mute)}
+.cuts b{color:var(--gold);font-family:var(--f-disp);display:block;font-size:12px}
 .end{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
 .end p{margin:0;color:var(--mute);font-size:13px}
 </style>
@@ -99,6 +110,27 @@ td:first-child{color:var(--mute);white-space:nowrap}
         <tr><td>来園者の操作</td><td>カメラで読むだけ</td><td>位置情報の許可が必要</td></tr>
       </tbody>
     </table></div>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">GUIDE</span>
+    <h2>案内役は、デンパークンクン</h2>
+    <div class="guide2">
+      <div class="ph"><img src="kunkun_full.jpg" alt="デンパークンクン" width="399" height="501"></div>
+      <div>
+        <p class="lead" style="margin-bottom:12px">今年のウィンターフェスティバルでGGDがモチーフを制作したデンパークンクンが、スタンプラリーの案内役。画面の吹き出しで次のスポットを教えたり、コンプリートをお祝いしたりします（来園者の画面で実際に見られます）。</p>
+        <div class="video"><div class="play" aria-hidden="true"></div><b style="font-family:var(--f-disp)">遊び方の解説動画（30秒）</b><span class="mute" style="font-size:12px">デンパークンクンが遊び方を案内する動画を、この位置に掲載します</span></div>
+        <ol class="cuts">
+          <li><b>1 あいさつ</b>正面ゲートの前で「こんばんは、デンパークンクンだよ」</li>
+          <li><b>2 はじめかた</b>入口のQRコードをスマホで読むしぐさ</li>
+          <li><b>3 めぐる</b>光の並木道を歩き、看板のQRを読む</li>
+          <li><b>4 スタンプ</b>画面にハンコがドン！</li>
+          <li><b>5 コンプリート</b>水のステージで花火と一緒にお祝い</li>
+          <li><b>6 しめ</b>「景品はインフォメーションでね！」</li>
+        </ol>
+        <p class="mute" style="font-size:12px;margin:10px 0 0">※キャラクターの使用・動画の制作は、デンパーク様のご了解をいただいたうえで進めます。</p>
+      </div>
+    </div>
   </section>
 
   <section class="sec">
