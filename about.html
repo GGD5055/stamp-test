@@ -10,8 +10,11 @@
 <link rel="stylesheet" href="style.css?v=3">
 <style>
 .wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:56px;padding-block:calc(20px + env(safe-area-inset-top,0px)) 64px}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.hero{position:relative;isolation:isolate;padding:72px 24px 32px;border-radius:28px;overflow:hidden;background:radial-gradient(120% 70% at 50% 120%,#5b2d7a 0%,#2a2f7a 40%,transparent 75%),linear-gradient(#070b22,#0d1430);border:1px solid #f2c76b33;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
 @media (max-width:720px){.hero{grid-template-columns:1fr}}
+.hero>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero h1{filter:drop-shadow(0 0 14px #f2c76b88)}
+@media (max-width:720px){.hero{padding:64px 16px 28px}}
 .hero .to{font-family:var(--f-disp);font-weight:700;color:var(--mute);font-size:14px}
 .hero h1{font-size:clamp(30px,6.4vw,48px);margin:10px 0 14px}
 .hero h1 em{font-style:normal;color:var(--gold)}
@@ -68,7 +71,7 @@ td:first-child{color:var(--mute);white-space:nowrap}
 <body>
 <div class="wrap">
 
-  <section class="hero">
+  <section class="hero"><canvas class="sparkle" aria-hidden="true"></canvas>
     <div>
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="collab"><img class="dpmark" src="denpark_mark.png" alt="安城産業文化公園デンパーク" width="46" height="45"><span class="x" aria-hidden="true">×</span><img class="ggd" src="ggd_logo.png" alt="グローグローデザイン（GGD）" width="46" height="46"></span></div><div class="event"><span class="en">DENPARK WINTER FESTIVAL</span><span class="ja">デンパーク ウィンターフェスティバル</span></div><div class="to" style="margin-top:10px">安城産業文化公園デンパーク 様｜ウィンターフェスティバル 来年度ご提案</div>
       <h1>光をめぐって、<br><em>集めて、撮る。</em></h1>
@@ -171,5 +174,6 @@ td:first-child{color:var(--mute);white-space:nowrap}
 const fit=()=>{const f=document.getElementById("ph");if(!f)return;const w=f.parentElement.clientWidth;f.style.transform=`scale(${w/375})`;f.style.height=(f.parentElement.clientHeight*375/w)+"px";};
 addEventListener("resize",fit);fit();
 </script>
+<script src="sparkle.js?v=1"></script>
 </body>
 </html>
